@@ -25,7 +25,6 @@ install.bat
 **Linux / WSL:**
 Ensure proper line endings and execute permissions, then run the script:
 ```bash
-sed -i 's/\r$//' install.sh
 chmod +x install.sh
 ./install.sh
 ```
