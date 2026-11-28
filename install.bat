@@ -75,6 +75,7 @@ shardulm94.trailing-spaces                   # Trailing Spaces
 # Version Control
 # ==============================================================================
 gitlab.gitlab-workflow                       # GitLab
+pflannery.vscode-versionlens                 # Version Lens
 devsense.composer-php-vscode                 # Composer
 
 # ==============================================================================
