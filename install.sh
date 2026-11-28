@@ -32,6 +32,7 @@ shardulm94.trailing-spaces                   # Trailing Spaces
 # Version Control
 # ==============================================================================
 gitlab.gitlab-workflow                       # GitLab
+devsense.composer-php-vscode                 # Composer
 
 # ==============================================================================
 # HTML, CSS & Tailwind
