@@ -18,8 +18,12 @@ A curated, ready-to-use Visual Studio Code setup tailored for full-stack develop
 
 **Windows:**
 Double-click `install.bat` or run it from your terminal:
+```powershell
+irm https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.bat -OutFile install.bat; .\install.bat
+```
+
 ```cmd
-install.bat
+curl -fsSL https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.bat -o install.bat && install.bat
 ```
 
 **Linux / WSL:**
