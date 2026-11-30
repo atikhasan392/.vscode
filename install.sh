@@ -4,7 +4,7 @@
 # VS Code Extension Installer (Linux Edition)
 # ==============================================================================
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.sh -o install.sh && chmod +x install.sh && ./install.sh
+#   curl -fsSL https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.sh | tr -d '\r' > install.sh && chmod +x install.sh && ./install.sh
 # ==============================================================================
 
 set -uo pipefail
