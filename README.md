@@ -25,8 +25,7 @@ install.bat
 **Linux / WSL:**
 Ensure proper line endings and execute permissions, then run the script:
 ```bash
-chmod +x install.sh
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.sh | tr -d '\r' > install.sh && chmod +x install.sh && ./install.sh
 ```
 
 ### 2. Apply Settings & Keybindings
