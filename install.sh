@@ -1,5 +1,12 @@
 #!/bin/bash
 
+# ==============================================================================
+# VS Code Extension Installer (Optimized Edition)
+# ==============================================================================
+# Usage:
+#   curl -O https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.sh && chmod +x install.sh && ./install.sh
+# ==============================================================================
+
 CYAN='\033[0;36m'
 GREEN='\033[0;32m'
 RED='\033[0;31m'
@@ -98,39 +105,63 @@ if ! command -v code &> /dev/null; then
     exit 1
 fi
 
-total=0; success=0; failed=0
+total=0
+success=0
+failed=0
+failed_list=()
 
-while IFS= read -r line; do
-    # Safe whitespace trimming without breaking quotes
+while IFS= read -r line || [[ -n "$line" ]]; do
+    # Remove Windows carriage return (\r) and trim whitespace
+    line="${line//$'\r'/}"
     line="${line#"${line%%[![:space:]]*}"}"
     line="${line%"${line##*[![:space:]]}"}"
 
+    # Skip empty lines and separator lines
     [[ -z "$line" || "$line" == "# ==="* ]] && continue
 
+    # Print section headers
     if [[ "$line" == "#"* ]]; then
         echo -e "\n${CYAN}> ${line#\# }${NC}"
         continue
     fi
 
-    ext_id=$(echo "$line" | awk '{print $1}')
-    ext_name=$( [[ "$line" == *"#"* ]] && echo "$line" | sed 's/^[^#]*# *//' || echo "$ext_id" )
+    # Extract Extension ID and Display Name safely
+    ext_id="${line%%[[:space:]#]*}"
+    if [[ "$line" == *"#"* ]]; then
+        ext_name="${line#*#}"
+        ext_name="${ext_name#"${ext_name%%[![:space:]]*}"}"
+    else
+        ext_name="$ext_id"
+    fi
 
     ((total++))
-    padding=$(( 45 - ${#ext_name} ))
+
+    # Calculate accurate visual character length for multi-byte chars (like —)
+    char_len=$(printf "%s" "$ext_name" | wc -m)
+    padding=$(( 45 - char_len ))
     [[ $padding -lt 2 ]] && padding=2
     pad_spaces=$(printf '%*s' "$padding" "")
 
     printf "  Installing: ${WHITE}%s${NC}%s${GRAY}... ${NC}" "$ext_name" "$pad_spaces"
 
-    if code --install-extension "$ext_id" --force &> /dev/null; then
+    # Use < /dev/null so 'code' doesn't consume the while loop's stdin
+    if code --install-extension "$ext_id" --force < /dev/null &> /dev/null; then
         echo -e "${GREEN}[ SUCCESS ]${NC}"
         ((success++))
     else
         echo -e "${RED}[ FAILED ]${NC}"
         ((failed++))
+        failed_list+=("$ext_name ($ext_id)")
     fi
 done <<< "$EXTENSIONS"
 
 echo -e "\n${CYAN}==============================================================================${NC}"
 echo -e "${GREEN} Done!${NC} Total: ${WHITE}${total}${NC} | Success: ${GREEN}${success}${NC} | Failed: ${RED}${failed}${NC}"
+
+if [[ $failed -gt 0 ]]; then
+    echo -e "${YELLOW} Failed Extensions:${NC}"
+    for item in "${failed_list[@]}"; do
+        echo -e "   ${RED}-${NC} $item"
+    done
+fi
 echo -e "${CYAN}==============================================================================${NC}"
