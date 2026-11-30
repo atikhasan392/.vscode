@@ -4,8 +4,12 @@
 # VS Code Extension Installer (Optimized Edition)
 # ==============================================================================
 # Usage:
-#   curl -O https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.sh && chmod +x install.sh && ./install.sh
+#   curl -O https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.sh && chmod +x install.sh && ./install.sh && rm -f install.sh
 # ==============================================================================
+
+# Auto-delete this script file upon exit (completion, error, or Ctrl+C)
+SCRIPT_PATH="$(realpath "$0" 2>/dev/null || echo "$0")"
+trap 'rm -f "$SCRIPT_PATH"' EXIT
 
 CYAN='\033[0;36m'
 GREEN='\033[0;32m'
