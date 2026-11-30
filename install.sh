@@ -1,12 +1,22 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # ==============================================================================
-# VS Code Extension Installer (Optimized Edition)
+# VS Code Extension Installer (Linux Edition)
 # ==============================================================================
 # Usage:
-#   curl -O https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.sh && chmod +x install.sh && ./install.sh
+#   curl -fsSL https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.sh -o install.sh && chmod +x install.sh && ./install.sh
 # ==============================================================================
 
+set -uo pipefail
+
+# Auto-delete this script file upon exit (completion, error, or Ctrl+C)
+SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || realpath "$0" 2>/dev/null || echo "$0")"
+cleanup() {
+    [[ -f "$SCRIPT_PATH" ]] && rm -f "$SCRIPT_PATH"
+}
+trap cleanup EXIT
+
+# Terminal Colors
 CYAN='\033[0;36m'
 GREEN='\033[0;32m'
 RED='\033[0;31m'
@@ -97,11 +107,13 @@ EOF
 
 clear
 echo -e "${CYAN}==============================================================================${NC}"
-echo -e "${GREEN} VS Code Extension Installer${NC} ${WHITE}(Optimized Edition)${NC}"
+echo -e "${GREEN} VS Code Extension Installer${NC} ${WHITE}(Linux Edition)${NC}"
 echo -e "${CYAN}==============================================================================${NC}"
 
+# Verify VS Code CLI availability
 if ! command -v code &> /dev/null; then
     echo -e "${RED}[ERROR] VS Code ('code' command) not found in PATH.${NC}"
+    echo -e "${YELLOW}Hint: Ensure VS Code is installed and 'code' is available in /usr/bin or ~/.local/bin.${NC}"
     exit 1
 fi
 
@@ -111,21 +123,20 @@ failed=0
 failed_list=()
 
 while IFS= read -r line || [[ -n "$line" ]]; do
-    # Remove Windows carriage return (\r) and trim whitespace
-    line="${line//$'\r'/}"
+    # Trim leading and trailing whitespace
     line="${line#"${line%%[![:space:]]*}"}"
     line="${line%"${line##*[![:space:]]}"}"
 
-    # Skip empty lines and separator lines
+    # Skip empty lines and horizontal divider lines
     [[ -z "$line" || "$line" == "# ==="* ]] && continue
 
-    # Print section headers
+    # Print category headers
     if [[ "$line" == "#"* ]]; then
         echo -e "\n${CYAN}> ${line#\# }${NC}"
         continue
     fi
 
-    # Extract Extension ID and Display Name safely
+    # Parse Extension ID and Display Name
     ext_id="${line%%[[:space:]#]*}"
     if [[ "$line" == *"#"* ]]; then
         ext_name="${line#*#}"
@@ -136,7 +147,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
 
     ((total++))
 
-    # Calculate accurate visual character length for multi-byte chars (like —)
+    # Accurate character width calculation for clean alignment
     char_len=$(printf "%s" "$ext_name" | wc -m)
     padding=$(( 45 - char_len ))
     [[ $padding -lt 2 ]] && padding=2
@@ -144,7 +155,6 @@ while IFS= read -r line || [[ -n "$line" ]]; do
 
     printf "  Installing: ${WHITE}%s${NC}%s${GRAY}... ${NC}" "$ext_name" "$pad_spaces"
 
-    # Use < /dev/null so 'code' doesn't consume the while loop's stdin
     if code --install-extension "$ext_id" --force < /dev/null &> /dev/null; then
         echo -e "${GREEN}[ SUCCESS ]${NC}"
         ((success++))
