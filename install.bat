@@ -3,8 +3,15 @@
 setlocal EnableDelayedExpansion
 
 :: ==============================================================================
-:: VS Code Extension Installer (Batch Wrapper for PowerShell)
+:: VS Code Extension Installer (Windows Edition)
 :: ==============================================================================
+:: Usage (PowerShell - Download, Run & Auto-Delete):
+::   irm https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.bat -OutFile install.bat; .\install.bat
+::
+:: Usage (CMD - Download, Run & Auto-Delete):
+::   curl -fsSL https://raw.githubusercontent.com/atikhasan392/.vscode/main/install.bat -o install.bat && install.bat
+:: ==============================================================================
+
 color 0B
 title VS Code Extension Installer
 
@@ -30,13 +37,13 @@ echo.
 :: 2. Run the embedded PowerShell script with Execution Policy Bypass
 PowerShell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-Expression ([System.IO.File]::ReadAllText('%~f0'))"
 
-:: 3. Keep the window open after the PowerShell script finishes
+:: 3. Keep the window open after the PowerShell script finishes, then self-delete
 echo.
 echo ==============================================================================
 echo  Task Completed. Press any key to exit...
 echo ==============================================================================
 pause >nul
-exit /b %errorLevel%
+(goto) 2>nul & del "%~f0"
 #>
 
 <#
