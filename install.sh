@@ -97,11 +97,6 @@ jakebathman.mysql-syntax                     # MySQL Syntax
 redis.redis-for-vscode                       # Redis for VS Code
 mikestead.dotenv                             # DotENV
 ms-vscode-remote.remote-wsl                  # WSL
-
-# ==============================================================================
-# AI Assistants
-# ==============================================================================
-google.google-antigravity                    # Google Antigravity
 EOF
 )
 
