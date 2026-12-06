@@ -74,7 +74,6 @@ xdebug.php-debug                             # PHP Debug
 bmewburn.vscode-intelephense-client          # PHP Intelephense
 mehedidracula.php-namespace-resolver         # PHP Namespace Resolver
 neilbrayfield.php-docblocker                 # PHP DocBlocker
-rifi2k.format-html-in-php                    # Format HTML in PHP
 
 # ==============================================================================
 # Laravel, Livewire, Filament & Alpine
